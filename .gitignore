@@ -1,0 +1,32 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Datasets
+data/raw/
+data/processed/
+MachineLearningCSV/
+
+# Trained models
+models/*.joblib
+
+# Audit databases and archives
+*.sqlite
+*.db
+audit_review/
+research_audit.zip
+create_audit.bat
+
+# Sensitive files
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Temporary files
+nulcopy
+*.log
+.DS_Store
