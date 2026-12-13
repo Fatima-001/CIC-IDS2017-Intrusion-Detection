@@ -2,7 +2,8 @@
 import os
 import sqlite3
 
-BASE = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE = Path(__file__).resolve().parent.parent
 RESULTS = os.path.join(BASE, "results")
 
 SOURCE = os.path.join(

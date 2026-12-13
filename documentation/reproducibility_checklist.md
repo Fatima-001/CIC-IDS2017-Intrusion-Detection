@@ -51,6 +51,16 @@ Use the corrected versions currently saved in the project:
 
 Before sharing code, verify these script files on the local machine still contain the corrected dataset and output paths. The older `research_audit.zip` contains earlier script versions and should not be treated as a complete archive of the corrected scripts.
 
+## Project portability and environment
+
+- All 27 Python scripts resolve the project root relative to their own file location using `Path(__file__).resolve().parent.parent`.
+- The project can be placed in another directory without editing hardcoded Windows paths.
+- Install the required Python dependencies using `pip install -r requirements.txt`.
+- The raw and processed datasets are not included in the public GitHub repository. They must be obtained separately and placed in the documented local directories before running data-dependent scripts.
+- Trained model files and local audit databases are also excluded from the public repository.
+- Existing experiment outputs and reported numerical results are retained. The portability changes do not rerun experiments or modify research findings.
+- Run `python -m compileall -q scripts` to check Python syntax without executing experiments.
+
 ## Interpretation guardrails
 
 - The design has one later-day holdout.

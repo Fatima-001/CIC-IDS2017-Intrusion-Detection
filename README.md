@@ -6,7 +6,7 @@
 
 This research investigates how well machine learning models trained on earlier network traffic generalize to a later, unseen evaluation period using the CIC-IDS2017 intrusion detection dataset.
 
-The study examines the impact of distribution differences between training and testing traffic, evaluates supervised and unsupervised learning approaches, and investigates how classification thresholds affect attack detection performance.
+The study examines differences between training and testing traffic distributions, evaluates supervised and unsupervised learning approaches, and investigates how classification thresholds affect attack detection performance.
 
 ## Research Question
 
@@ -14,20 +14,25 @@ To what extent do machine learning models trained on earlier-day network traffic
 
 ## Dataset
 
-This study uses the CIC-IDS2017 dataset.
+This study uses the CIC-IDS2017 intrusion detection dataset.
 
 The dataset files were obtained from a third-party Hugging Face mirror:
 
 https://huggingface.co/datasets/c01dsnap/CIC-IDS2017
 
-Original dataset reference:
+**Original dataset reference:**
 
 Sharafaldin, I., Lashkari, A. H., & Ghorbani, A. A. (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.* ICISSP. https://doi.org/10.5220/0006639801080116
 
+Official dataset description: https://www.unb.ca/cic/datasets/ids-2017.html
+
 ### Experimental split
 
-- **Training:** Tuesday, Wednesday, and Thursday traffic.
-- **Testing:** Friday morning Bot traffic and Friday afternoon PortScan traffic.
+The experiment uses six CSV files:
+
+- **Training:** Tuesday, Wednesday, Thursday morning, and Thursday afternoon traffic.
+- **Testing:** Selected Friday captures: Friday morning Bot traffic and Friday afternoon PortScan traffic.
+- **Excluded:** The separate Friday afternoon DDoS capture.
 - **Features:** 78 numerical model features.
 - **Task:** Binary classification (Benign vs. Attack).
 
@@ -46,18 +51,18 @@ The audit included:
 - Removal of overlapping test records.
 - Verification of the corrected datasets.
 
-The final corrected datasets contained:
+### Final corrected datasets
 
-| Split | Records |
-|---|---:|
-| Training | 563,464 |
-| Testing | 448,042 |
+| Split | Records | Benign | Attack | Features |
+|---|---:|---:|---:|---:|
+| Training | 563,464 | 299,942 | 263,522 | 78 |
+| Testing | 448,042 | 288,199 | 159,843 | 78 |
 
-The corrected datasets were verified to have no remaining within-split conflicting fingerprints and no train-test overlap under the applied fingerprinting procedure.
+The corrected datasets were verified to have no remaining within-split conflicting fingerprints and no train-test fingerprint overlap under the applied fingerprinting procedure.
 
 ## Models Evaluated
 
-The research evaluates three approaches:
+The research evaluates three machine learning approaches:
 
 1. Logistic Regression
 2. Random Forest
@@ -77,7 +82,7 @@ The study also investigates classification threshold sensitivity and the detecti
 
 Logistic Regression achieved the strongest overall results among the evaluated baseline models.
 
-However, the results also demonstrate that accuracy alone is insufficient for evaluating intrusion detection systems, particularly when attack detection and false-positive rates are important.
+However, the results demonstrate that accuracy alone is insufficient for evaluating intrusion detection systems, particularly when attack detection and false-positive rates are important.
 
 ### Threshold analysis
 
@@ -87,11 +92,20 @@ Lowering the classification threshold improved detection of some attack traffic 
 
 The Bot category remained particularly difficult to detect at higher thresholds.
 
+**Important:** The threshold and attack-category experiments use a separate stratified 80/20 training-validation experiment. They should not be interpreted as reruns of the full-training baseline experiment.
+
 ## Distribution Shift Analysis
 
 The study compares benign training and Friday test traffic across the 78 model features using the Kolmogorov-Smirnov statistic.
 
-The analysis identifies differences in several network traffic characteristics, including forward packet lengths, total forward packet lengths, average packet size, and flow duration.
+The analysis identifies differences in several network traffic characteristics, including:
+
+- Forward packet lengths.
+- Total length of forward packets.
+- Average packet size.
+- Flow duration.
+
+These findings describe differences between the sampled traffic distributions; they do not establish the causes of those differences.
 
 ## Important Limitations
 
@@ -99,9 +113,12 @@ The analysis identifies differences in several network traffic characteristics, 
 - The Friday holdout combines temporal separation and unseen attack categories.
 - Consequently, performance degradation cannot be attributed solely to day-based distribution shift.
 - The evaluation uses one Friday holdout and does not establish generalization across multiple independent temporal test periods.
-- The feature-ablation experiment is exploratory and should not be interpreted as definitive evidence of feature causality.
+- Benign distribution differences are descriptive and do not establish causation.
+- Feature contributions should not be interpreted as causal explanations.
+- The Isolation Forest results are specific to the stated benign-only fitting and calibration setup.
+- The feature-ablation experiment is exploratory because it used an earlier Logistic Regression configuration.
 
-These limitations are considered when interpreting the experimental findings.
+These limitations are important when interpreting the experimental findings.
 
 ## Repository Structure
 
@@ -126,18 +143,61 @@ CIC_IDS2017_Project/
 │   └── Selected experimental result tables
 │
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## Reproducibility
+## Reproducibility and Local Setup
 
 The repository provides research scripts, experimental documentation, figures, and selected result tables.
 
 Python dependencies are listed in `requirements.txt`.
 
-The original and processed datasets, trained model binaries, and large audit databases are excluded from the public repository.
+### Running the project locally
 
-For methodological details, see:
+All 27 Python scripts resolve the project root relative to their own file locations using:
+
+```python
+Path(__file__).resolve().parent.parent
+```
+
+Therefore, the project can be placed in another directory without manually editing hardcoded Windows paths.
+
+1. Clone or download this repository.
+2. Open a terminal in the project directory.
+3. Install the required dependencies:
+
+   ```cmd
+   pip install -r requirements.txt
+   ```
+
+4. Obtain the CIC-IDS2017 CSV files separately.
+5. Place the required raw and processed files in their corresponding local directories.
+6. Follow the methodology and reproducibility checklist before running individual scripts.
+
+### Data and model availability
+
+The following are intentionally excluded from the public repository:
+
+- Original raw datasets.
+- Processed dataset files.
+- Trained model binaries.
+- Large local audit databases.
+- Python virtual environments.
+
+Running the experiments requires preparing the local datasets and generating the necessary artifacts.
+
+Existing published result tables and figures are provided for reference. The portability changes do not rerun experiments or modify the reported numerical findings.
+
+To check Python syntax without executing experiments:
+
+```cmd
+python -m compileall -q scripts
+```
+
+For detailed experimental procedures, consult the reproducibility checklist.
+
+## Documentation
 
 - [Research Paper](documentation/research_paper_final.md)
 - [Methodology](documentation/methodology_final.md)
@@ -147,7 +207,9 @@ For methodological details, see:
 
 ## Research Status
 
-This repository contains an academic research project and its experimental artifacts. The manuscript is a research draft and has not been presented as a peer-reviewed or published paper.
+This repository contains an academic research project, its experimental artifacts, and a manuscript draft.
+
+The manuscript has not been presented as a peer-reviewed or published paper.
 
 ## License
 

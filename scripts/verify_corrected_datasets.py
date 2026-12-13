@@ -4,7 +4,8 @@ import sqlite3
 import pandas as pd
 import numpy as np
 
-BASE = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE = Path(__file__).resolve().parent.parent
 
 TRAIN = os.path.join(
     BASE, "data", "processed", "train_binary_corrected.csv.gz"

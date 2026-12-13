@@ -8,7 +8,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TRAIN_FILE = os.path.join(
     BASE_DIR, "data", "processed", "train_binary_corrected.csv.gz"

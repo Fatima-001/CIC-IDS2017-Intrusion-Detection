@@ -5,7 +5,8 @@ import pandas as pd
 
 from scipy.stats import ks_2samp
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TRAIN_FILE = os.path.join(
     BASE_DIR, "data", "processed", "train_binary.csv.gz"

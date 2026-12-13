@@ -3,7 +3,8 @@ import os
 import sqlite3
 import pandas as pd
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 DB_PATH = os.path.join(RESULTS_DIR, "feature_label_audit.sqlite")

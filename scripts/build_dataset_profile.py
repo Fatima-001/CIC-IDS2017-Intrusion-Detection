@@ -4,7 +4,8 @@ import sqlite3
 import pandas as pd
 import numpy as np
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 

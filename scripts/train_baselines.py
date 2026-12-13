@@ -26,7 +26,8 @@ from sklearn.metrics import (
 
 warnings.filterwarnings("default")
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TRAIN_FILE = os.path.join(
     BASE_DIR, "data", "processed",

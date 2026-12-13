@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 import joblib
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TRAIN_FILE = os.path.join(
     BASE_DIR, "data", "processed", "train_binary.csv.gz"

@@ -6,7 +6,8 @@ import pandas as pd
 
 from sklearn.metrics import roc_auc_score
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 TEST_FILE = os.path.join(
     BASE_DIR, "data", "processed", "test_binary.csv.gz"

@@ -2,7 +2,8 @@
 import os
 import pandas as pd
 
-BASE_DIR = r"D:\CIC_IDS2017_Project"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 
 CONFLICT_FILE = os.path.join(
